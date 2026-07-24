@@ -9,7 +9,7 @@ shell = "/bin/zsh"
 
 # Font configuration
 [font]
-size = 16
+size = 18
 
 [font.normal]
 family = "MesloLGS NF"

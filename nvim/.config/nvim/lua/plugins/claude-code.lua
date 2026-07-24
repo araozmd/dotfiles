@@ -1,4 +1,4 @@
--- AI configuration
+-- Claude Code configuration
 return {
   "coder/claudecode.nvim",
   dependencies = { "folke/snacks.nvim" },
@@ -12,7 +12,7 @@ return {
     { "<leader>cb", "<cmd>ClaudeCodeAdd %<cr>", desc = " Add current buffer" },
     { "<leader>cs", "<cmd>ClaudeCodeSend<cr>", mode = "v", desc = " Send to Claude" },
     {
-      "<leader>cs",
+      "<leader>cS",
       "<cmd>ClaudeCodeTreeAdd<cr>",
       desc = " Add file",
       ft = { "NvimTree", "neo-tree", "oil" },

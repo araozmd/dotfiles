@@ -8,6 +8,7 @@
 - [📁 File Management](#-file-management)
 - [🔀 Git Workflow](#-git-workflow)
 - [🧪 Testing](#-testing)
+- [📓 Jupyter Notebooks (Molten)](#-jupyter-notebooks-molten)
 - [🎨 UI & Interface](#-ui--interface)
 - [🎯 Workflows](#-workflows)
 - [🔧 Advanced Features](#-advanced-features)
@@ -338,6 +339,101 @@ When viewing AI-suggested changes:
 
 ---
 
+## 📓 Jupyter Notebooks (Molten)
+
+**Molten** is a modern Jupyter integration for Neovim that allows you to run code cells interactively, similar to Jupyter notebooks but inside your text editor.
+
+### Getting Started with Molten
+Before using Molten, you need:
+1. **Jupyter**: `pip install jupyter jupyterlab`
+2. **pynvim**: `pip install pynvim`
+3. **Kernel**: Install kernels for your languages (e.g., `pip install ipykernel` for Python)
+
+### Molten Workflow - `<Space>j*`
+All Molten commands use the `<Space>j` prefix (j for Jupyter).
+
+#### Essential Commands
+| Key | Action | Description |
+|-----|--------|-------------|
+| `<Space>ji` | Initialize kernel | Start a Jupyter kernel for the current buffer |
+| `<Space>jl` | Evaluate line | Run the current line as a code cell |
+| `<Space>jv` | Execute selection | Run selected code (visual mode) |
+| `<Space>jo` | Show output | Display output for current cell |
+| `<Space>jh` | Hide output | Hide output window |
+
+#### Cell Management
+| Key | Action | Description |
+|-----|--------|-------------|
+| `<Space>je` | Evaluate operator | Evaluate with motion (e.g., `jip` for paragraph) |
+| `<Space>jr` | Re-evaluate cell | Re-run the current cell |
+| `<Space>jd` | Delete cell | Delete the current cell and its output |
+| `<Space>jc` | Enter output | Focus the output window for scrolling |
+
+#### Kernel Control
+| Key | Action | Description |
+|-----|--------|-------------|
+| `<Space>jx` | Interrupt kernel | Stop long-running execution |
+| `<Space>jR` | Restart kernel | Restart the Jupyter kernel |
+
+#### Import/Export
+| Key | Action | Description |
+|-----|--------|-------------|
+| `<Space>js` | Save outputs | Save outputs to JSON file |
+| `<Space>jL` | Load outputs | Load outputs from JSON file |
+| `<Space>jI` | Import notebook | Import from .ipynb file |
+| `<Space>jE` | Export notebook | Export to .ipynb file |
+
+### Quick Start Workflow
+```
+1. Open a Python/Julia/R file
+2. <Space>ji - Initialize kernel (select language)
+3. Write code
+4. <Space>jl - Run current line
+5. <Space>jo - View output
+6. Continue coding and running cells
+```
+
+### Working with Code Cells
+Molten treats code blocks as cells. You can:
+- Run a single line with `<Space>jl`
+- Select multiple lines (visual mode) and use `<Space>jv`
+- Use text objects: `<Space>je` then `ip` for paragraph
+
+### Example Usage
+```python
+# Initialize kernel first: <Space>ji
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Run this line: <Space>jl
+x = np.linspace(0, 10, 100)
+
+# Select these lines and run: <Space>jv (in visual mode)
+y = np.sin(x)
+plt.plot(x, y)
+plt.show()
+
+# View output: <Space>jo
+```
+
+### Tips
+- **Output Window**: Shows below your code with virtual text
+- **Re-running**: Use `<Space>jr` to re-run a cell after changes
+- **Interrupt**: `<Space>jx` stops infinite loops or long computations
+- **Notebook Export**: Use `<Space>jE` to create .ipynb files for sharing
+- **Multiple Kernels**: You can have different kernels for different buffers
+
+### Supported Languages
+Any language with a Jupyter kernel:
+- Python (ipykernel)
+- Julia (IJulia)
+- R (IRkernel)
+- JavaScript (ijavascript)
+- Many more...
+
+---
+
 ## 🎨 UI & Interface
 
 ### Theme
@@ -552,6 +648,15 @@ From left to right:
 - Check `:AvanteBuild` if having dependency issues
 - Try `:AvanteRefresh` to restart the interface
 - Check `:messages` for any error logs
+
+### If Molten Not Working
+- **Check dependencies**: Ensure Jupyter is installed (`pip install jupyter pynvim`)
+- **Update remote plugins**: Run `:UpdateRemotePlugins` and restart Neovim
+- **Kernel not starting**: Verify kernel is installed (e.g., `python -m ipykernel install --user`)
+- **Check available kernels**: Run `jupyter kernelspec list` in terminal
+- **No output showing**: Try `:MoltenShowOutput` or check `vim.g.molten_auto_open_output`
+- **Image rendering issues**: Ensure `image.nvim` dependency is properly installed
+- **Check status**: `:checkhealth molten` to diagnose issues
 
 ---
 

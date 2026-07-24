@@ -37,7 +37,7 @@ return {
     },
     opts = {
       options = {
-        theme = 'catppuccin',
+        theme = 'catppuccin-mocha',
       },
       sections = {
         lualine_a = {'mode'},

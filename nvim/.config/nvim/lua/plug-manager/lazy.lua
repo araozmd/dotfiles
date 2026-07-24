@@ -13,4 +13,10 @@ vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
   {import = 'plugins'}
+}, {
+  git = {
+    -- copilot.lua ships large per-platform binaries/wasm; the default 120s
+    -- checkout timeout kills it mid-checkout on slower disks/networks.
+    timeout = 300,
+  },
 })

@@ -1,3 +1,7 @@
 .vim/plugged
 
 *.pyc
+
+# Herdr runtime state if its config directory is linked without --no-folding
+/herdr/.config/herdr/*
+!/herdr/.config/herdr/config.toml
